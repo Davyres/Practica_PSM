@@ -8,10 +8,12 @@ import java.util.Scanner;
 public class AhorcadoApp {
 
     private final BancoPalabras bancoPalabras;
+    private final DibujoAhorcado dibujoAhorcado;
     private final Scanner entrada;
 
     public AhorcadoApp() {
         this.bancoPalabras = new BancoPalabras();
+        this.dibujoAhorcado = new DibujoAhorcado();
         this.entrada = new Scanner(System.in);
     }
 
@@ -23,13 +25,25 @@ public class AhorcadoApp {
     }
 
     private void ejecutarTurnos(PartidaAhorcado partida) {
-        System.out.println("Palabra (" + partida.getLongitudPalabra() + " letras): "
-                + partida.obtenerPalabraOculta());
-        while (partida.contarLetrasDescubiertas() < partida.getLongitudPalabra()) {
+        while (partida.contarLetrasDescubiertas() < partida.getLongitudPalabra()
+                && partida.getErrores() < PartidaAhorcado.MAX_ERRORES) {
+            mostrarEstadoTablero(partida);
             char letra = leerLetra();
             boolean acierto = partida.intentarLetra(letra);
-            mostrarResultadoTurno(letra, acierto, partida);
+            mostrarMensajeTurno(letra, acierto);
         }
+        mostrarEstadoTablero(partida);
+    }
+
+    private void mostrarEstadoTablero(PartidaAhorcado partida) {
+        System.out.println();
+        System.out.println(dibujoAhorcado.obtenerDibujo(partida.getErrores()));
+        System.out.println("Palabra (" + partida.getLongitudPalabra() + " letras): "
+                + partida.obtenerPalabraOculta());
+        System.out.println(dibujoAhorcado.formatearEstadoIntentos(
+                partida.getErrores(), PartidaAhorcado.MAX_ERRORES));
+        System.out.println("Letras falladas: "
+                + dibujoAhorcado.formatearLetrasFalladas(partida.getLetrasFalladas()));
     }
 
     private char leerLetra() {
@@ -46,13 +60,12 @@ public class AhorcadoApp {
         }
     }
 
-    private void mostrarResultadoTurno(char letra, boolean acierto, PartidaAhorcado partida) {
+    private void mostrarMensajeTurno(char letra, boolean acierto) {
         if (acierto) {
-            System.out.println("Acierto: la letra '" + Character.toUpperCase(letra) + "' aparece en la palabra.");
+            System.out.println("Acierto: la letra '" + letra + "' aparece en la palabra.");
         } else {
-            System.out.println("Fallo: la letra '" + Character.toUpperCase(letra) + "' no está en la palabra.");
+            System.out.println("Fallo: la letra '" + letra + "' no está en la palabra.");
         }
-        System.out.println("Palabra: " + partida.obtenerPalabraOculta());
     }
 
     private void mostrarCabecera() {
