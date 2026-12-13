@@ -21,7 +21,8 @@ public class DibujoAhorcado {
     };
 
     public String obtenerDibujo(int errores) {
-        return ESTADOS[errores];
+        int indice = Math.max(0, Math.min(errores, MAX_FALLOS));
+        return ESTADOS[indice];
     }
 
     public String formatearEstadoIntentos(int errores, int maxErrores) {
