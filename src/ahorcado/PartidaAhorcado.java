@@ -1,5 +1,9 @@
 package ahorcado;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 /**
  * Representa el estado y las reglas de una partida del juego del ahorcado.
  */
@@ -7,6 +11,7 @@ public class PartidaAhorcado {
 
     private final String palabraSecreta;
     private final char[] progreso;
+    private final List<Character> letrasIntentadas;
 
     public PartidaAhorcado(String palabraSecreta) {
         if (!BancoPalabras.esPalabraValida(palabraSecreta)) {
@@ -14,6 +19,7 @@ public class PartidaAhorcado {
         }
         this.palabraSecreta = BancoPalabras.normalizarPalabra(palabraSecreta);
         this.progreso = new char[this.palabraSecreta.length()];
+        this.letrasIntentadas = new ArrayList<>();
         inicializarGuiones();
     }
 
@@ -21,6 +27,53 @@ public class PartidaAhorcado {
         for (int i = 0; i < progreso.length; i++) {
             progreso[i] = '_';
         }
+    }
+
+    public boolean intentarLetra(char letra) {
+        if (!esLetraValida(letra)) {
+            throw new IllegalArgumentException("Debe introducir una letra alfabética válida.");
+        }
+        char normalizada = normalizarLetra(letra);
+        letrasIntentadas.add(normalizada);
+        return revelarPosiciones(normalizada) > 0;
+    }
+
+    public static boolean esLetraValida(char letra) {
+        return Character.isLetter(letra);
+    }
+
+    public static char normalizarLetra(char letra) {
+        char mayuscula = Character.toUpperCase(letra);
+        switch (mayuscula) {
+            case 'Á': return 'A';
+            case 'É': return 'E';
+            case 'Í': return 'I';
+            case 'Ó': return 'O';
+            case 'Ú':
+            case 'Ü': return 'U';
+            default: return mayuscula;
+        }
+    }
+
+    private int revelarPosiciones(char letra) {
+        int coincidencias = 0;
+        for (int i = 0; i < palabraSecreta.length(); i++) {
+            if (palabraSecreta.charAt(i) == letra) {
+                progreso[i] = letra;
+                coincidencias++;
+            }
+        }
+        return coincidencias;
+    }
+
+    public int contarLetrasDescubiertas() {
+        int total = 0;
+        for (char c : progreso) {
+            if (c != '_') {
+                total++;
+            }
+        }
+        return total;
     }
 
     public String obtenerPalabraOculta() {
@@ -32,6 +85,10 @@ public class PartidaAhorcado {
             sb.append(progreso[i]);
         }
         return sb.toString();
+    }
+
+    public List<Character> getLetrasIntentadas() {
+        return Collections.unmodifiableList(letrasIntentadas);
     }
 
     public int getLongitudPalabra() {
