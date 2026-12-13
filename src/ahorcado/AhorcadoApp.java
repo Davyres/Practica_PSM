@@ -35,14 +35,19 @@ public class AhorcadoApp {
         String palabra = bancoPalabras.seleccionarPalabraAleatoria();
         PartidaAhorcado partida = new PartidaAhorcado(palabra);
         ejecutarTurnos(partida);
-        mostrarResultadoFinal(partida);
-        actualizarEstadisticas(partida);
+        if (partida.estaFinalizada()) {
+            mostrarResultadoFinal(partida);
+            actualizarEstadisticas(partida);
+        }
     }
 
     private void ejecutarTurnos(PartidaAhorcado partida) {
         while (!partida.estaFinalizada()) {
             mostrarEstadoTablero(partida);
-            char letra = leerLetra();
+            Character letra = leerLetra();
+            if (letra == null) {
+                return;
+            }
             boolean acierto = partida.intentarLetra(letra);
             mostrarMensajeTurno(letra, acierto);
         }
@@ -60,11 +65,11 @@ public class AhorcadoApp {
                 + dibujoAhorcado.formatearLetrasFalladas(partida.getLetrasFalladas()));
     }
 
-    private char leerLetra() {
+    private Character leerLetra() {
         while (true) {
             System.out.print("Introduce una letra: ");
             if (!entrada.hasNextLine()) {
-                return 'A';
+                return null;
             }
             String linea = entrada.nextLine().trim();
             if (linea.length() == 1 && PartidaAhorcado.esLetraValida(linea.charAt(0))) {
