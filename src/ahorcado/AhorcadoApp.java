@@ -33,9 +33,17 @@ public class AhorcadoApp {
     }
 
     private char leerLetra() {
-        System.out.print("Introduce una letra: ");
-        String linea = entrada.nextLine().trim();
-        return linea.charAt(0);
+        while (true) {
+            System.out.print("Introduce una letra: ");
+            if (!entrada.hasNextLine()) {
+                return 'A';
+            }
+            String linea = entrada.nextLine().trim();
+            if (linea.length() == 1 && PartidaAhorcado.esLetraValida(linea.charAt(0))) {
+                return PartidaAhorcado.normalizarLetra(linea.charAt(0));
+            }
+            System.out.println("Entrada no válida. Introduce exactamente una letra (A-Z).");
+        }
     }
 
     private void mostrarResultadoTurno(char letra, boolean acierto, PartidaAhorcado partida) {

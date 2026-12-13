@@ -30,9 +30,29 @@ public class PartidaAhorcado {
     }
 
     public boolean intentarLetra(char letra) {
-        char normalizada = Character.toUpperCase(letra);
+        if (!esLetraValida(letra)) {
+            throw new IllegalArgumentException("Debe introducir una letra alfabética válida.");
+        }
+        char normalizada = normalizarLetra(letra);
         letrasIntentadas.add(normalizada);
         return revelarPosiciones(normalizada) > 0;
+    }
+
+    public static boolean esLetraValida(char letra) {
+        return Character.isLetter(letra);
+    }
+
+    public static char normalizarLetra(char letra) {
+        char mayuscula = Character.toUpperCase(letra);
+        switch (mayuscula) {
+            case 'Á': return 'A';
+            case 'É': return 'E';
+            case 'Í': return 'I';
+            case 'Ó': return 'O';
+            case 'Ú':
+            case 'Ü': return 'U';
+            default: return mayuscula;
+        }
     }
 
     private int revelarPosiciones(char letra) {
