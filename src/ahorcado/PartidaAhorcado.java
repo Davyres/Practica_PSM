@@ -11,6 +11,12 @@ public class PartidaAhorcado {
 
     public static final int MAX_ERRORES = 6;
 
+    public enum EstadoPartida {
+        EN_CURSO,
+        VICTORIA,
+        DERROTA
+    }
+
     private final String palabraSecreta;
     private final char[] progreso;
     private final List<Character> letrasIntentadas;
@@ -36,6 +42,9 @@ public class PartidaAhorcado {
     }
 
     public boolean intentarLetra(char letra) {
+        if (estaFinalizada()) {
+            throw new IllegalStateException("La partida ya ha finalizado.");
+        }
         if (!esLetraValida(letra)) {
             throw new IllegalArgumentException("Debe introducir una letra alfabética válida.");
         }
@@ -88,6 +97,28 @@ public class PartidaAhorcado {
         return total;
     }
 
+    public boolean estaAdivinada() {
+        return contarLetrasDescubiertas() == palabraSecreta.length();
+    }
+
+    public boolean estaDerrotada() {
+        return errores >= MAX_ERRORES && !estaAdivinada();
+    }
+
+    public boolean estaFinalizada() {
+        return estaAdivinada() || estaDerrotada();
+    }
+
+    public EstadoPartida getEstado() {
+        if (estaAdivinada()) {
+            return EstadoPartida.VICTORIA;
+        }
+        if (estaDerrotada()) {
+            return EstadoPartida.DERROTA;
+        }
+        return EstadoPartida.EN_CURSO;
+    }
+
     public String obtenerPalabraOculta() {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < progreso.length; i++) {
@@ -97,6 +128,18 @@ public class PartidaAhorcado {
             sb.append(progreso[i]);
         }
         return sb.toString();
+    }
+
+    public String obtenerResumenFinal() {
+        String resultado = estaAdivinada() ? "VICTORIA" : "DERROTA";
+        return "Resultado: " + resultado
+                + " | Palabra: " + palabraSecreta
+                + " | Intentos totales: " + getTotalIntentos()
+                + " | Errores: " + errores + "/" + MAX_ERRORES;
+    }
+
+    public int getTotalIntentos() {
+        return letrasIntentadas.size();
     }
 
     public int getErrores() {
