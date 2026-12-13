@@ -9,9 +9,13 @@ import java.util.List;
  */
 public class PartidaAhorcado {
 
+    public static final int MAX_ERRORES = 6;
+
     private final String palabraSecreta;
     private final char[] progreso;
     private final List<Character> letrasIntentadas;
+    private final List<Character> letrasFalladas;
+    private int errores;
 
     public PartidaAhorcado(String palabraSecreta) {
         if (!BancoPalabras.esPalabraValida(palabraSecreta)) {
@@ -20,6 +24,8 @@ public class PartidaAhorcado {
         this.palabraSecreta = BancoPalabras.normalizarPalabra(palabraSecreta);
         this.progreso = new char[this.palabraSecreta.length()];
         this.letrasIntentadas = new ArrayList<>();
+        this.letrasFalladas = new ArrayList<>();
+        this.errores = 0;
         inicializarGuiones();
     }
 
@@ -35,7 +41,13 @@ public class PartidaAhorcado {
         }
         char normalizada = normalizarLetra(letra);
         letrasIntentadas.add(normalizada);
-        return revelarPosiciones(normalizada) > 0;
+        int coincidencias = revelarPosiciones(normalizada);
+        if (coincidencias == 0) {
+            errores++;
+            letrasFalladas.add(normalizada);
+            return false;
+        }
+        return true;
     }
 
     public static boolean esLetraValida(char letra) {
@@ -85,6 +97,18 @@ public class PartidaAhorcado {
             sb.append(progreso[i]);
         }
         return sb.toString();
+    }
+
+    public int getErrores() {
+        return errores;
+    }
+
+    public int getIntentosRestantes() {
+        return Math.max(0, MAX_ERRORES - errores);
+    }
+
+    public List<Character> getLetrasFalladas() {
+        return Collections.unmodifiableList(letrasFalladas);
     }
 
     public List<Character> getLetrasIntentadas() {
