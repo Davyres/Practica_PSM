@@ -17,6 +17,12 @@ public class PartidaAhorcado {
         DERROTA
     }
 
+    public enum ResultadoIntento {
+        ACIERTO,
+        FALLO,
+        REPETIDA
+    }
+
     private final String palabraSecreta;
     private final char[] progreso;
     private final List<Character> letrasIntentadas;
@@ -42,6 +48,10 @@ public class PartidaAhorcado {
     }
 
     public boolean intentarLetra(char letra) {
+        return evaluarLetra(letra) == ResultadoIntento.ACIERTO;
+    }
+
+    public ResultadoIntento evaluarLetra(char letra) {
         if (estaFinalizada()) {
             throw new IllegalStateException("La partida ya ha finalizado.");
         }
@@ -49,14 +59,24 @@ public class PartidaAhorcado {
             throw new IllegalArgumentException("Debe introducir una letra alfabética válida.");
         }
         char normalizada = normalizarLetra(letra);
+        if (yaFueIntentada(normalizada)) {
+            return ResultadoIntento.REPETIDA;
+        }
         letrasIntentadas.add(normalizada);
         int coincidencias = revelarPosiciones(normalizada);
         if (coincidencias == 0) {
             errores++;
             letrasFalladas.add(normalizada);
+            return ResultadoIntento.FALLO;
+        }
+        return ResultadoIntento.ACIERTO;
+    }
+
+    public boolean yaFueIntentada(char letra) {
+        if (!esLetraValida(letra)) {
             return false;
         }
-        return true;
+        return letrasIntentadas.contains(normalizarLetra(letra));
     }
 
     public static boolean esLetraValida(char letra) {
