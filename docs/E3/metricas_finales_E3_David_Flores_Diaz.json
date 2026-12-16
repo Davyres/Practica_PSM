@@ -1,0 +1,359 @@
+{
+  "schema_version": "PSM-CMEPPS-2026-E3",
+  "project_metadata": {
+    "student_id": "David Flores Díaz (Davyres)",
+    "repository_url": "https://github.com/Davyres/Practica_PSM",
+    "loc_counting_criterion": "Contador de LOC oficial de Process Dashboard (LOCDiff, filtro C/Java, excluyendo líneas en blanco, comentarios y ficheros auxiliares de prueba) aplicado exclusivamente sobre src/ahorcado/*.java con criterio idéntico en v1.0 y v1.1."
+  },
+  "metric_mapping_from_e1": [
+    {
+      "e1_original_name": "MB-1.1 Esfuerzo estimado total (E_est)",
+      "canonical_metric_id": "PLAN_EFFORT_ESTIMATED",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "MD-1.1 Esfuerzo real total (E_real)",
+      "canonical_metric_id": "PLAN_EFFORT_ACTUAL",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "MB-4.1 Unidades comprometidas (U_comp)",
+      "canonical_metric_id": "PLAN_ISSUES_COMMITTED",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "MB-4.1 Unidades completadas (U_real)",
+      "canonical_metric_id": "PLAN_ISSUES_COMPLETED",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "MD-4.2 Cycle Time por unidad (CT)",
+      "canonical_metric_id": "PLAN_UNIT_CYCLE_TIME",
+      "unit": "hours"
+    },
+    {
+      "e1_original_name": "MB-1.2 Minutos reales por fase PSP (T_f)",
+      "canonical_metric_id": "RES_EFFORT_BY_PHASE",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "MB-2.3 / MD-2.2 Esfuerzo de corrección (T_corr)",
+      "canonical_metric_id": "RES_DEFECT_FIX_EFFORT",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "MB-3.1 Tamaño físico del producto (LOC)",
+      "canonical_metric_id": "SIZE_LOC_TOTAL",
+      "unit": "loc"
+    },
+    {
+      "e1_original_name": "MD-3.1 LOC incorporadas y modificadas (A+M)",
+      "canonical_metric_id": "SIZE_LOC_DELTA",
+      "unit": "loc"
+    },
+    {
+      "e1_original_name": "MB-3.2 Número de clases (N_clases)",
+      "canonical_metric_id": "SIZE_CLASSES_COUNT",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "MB-3.3 Número de métodos (N_métodos)",
+      "canonical_metric_id": "SIZE_METHODS_COUNT",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "MD-3.4 Complejidad estructural WMC (opcional)",
+      "canonical_metric_id": "SIZE_WMC_TOTAL",
+      "unit": "complexity"
+    },
+    {
+      "e1_original_name": "MB-4.5 Cambios de alcance",
+      "canonical_metric_id": "SIZE_SCOPE_CHANGES",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "MB-2.1 Defectos inyectados por fase",
+      "canonical_metric_id": "QUAL_DEFECTS_INJECTED_PHASE",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "MB-2.2 Defectos eliminados por fase",
+      "canonical_metric_id": "QUAL_DEFECTS_REMOVED_PHASE",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "MD-2.2 Porcentaje de retrabajo (%Retrabajo)",
+      "canonical_metric_id": "QUAL_FAILURE_COQ_PCT",
+      "unit": "percentage"
+    },
+    {
+      "e1_original_name": "MB-2.5 Incidencias de regresión en v1.1",
+      "canonical_metric_id": "QUAL_REGRESSION_DEFECTS",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "MD-3.3 Productividad física (PF)",
+      "canonical_metric_id": "PERF_PRODUCTIVITY_LOC_H",
+      "unit": "loc_per_hour"
+    },
+    {
+      "e1_original_name": "MD-1.3 Error porcentual firmado (EPE)",
+      "canonical_metric_id": "PERF_ESTIMATION_ERROR_SIGNED",
+      "unit": "percentage"
+    },
+    {
+      "e1_original_name": "MD-1.4 Error porcentual absoluto de estimación",
+      "canonical_metric_id": "PERF_ESTIMATION_ERROR_ABS",
+      "unit": "percentage"
+    },
+    {
+      "e1_original_name": "MB-4.3 Datos de GitHub Releases",
+      "canonical_metric_id": "TECH_RELEASE_INFO",
+      "unit": "metadata"
+    },
+    {
+      "e1_original_name": "MD-4.4 Tiempo commit -> release (TCR)",
+      "canonical_metric_id": "TECH_LEAD_TIME_DELIVERY",
+      "unit": "hours"
+    },
+    {
+      "e1_original_name": "Integración automatizada (excluida en E1)",
+      "canonical_metric_id": "TECH_CI_EXECUTIONS",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "MD-4.1 Completitud funcional (requisitos)",
+      "canonical_metric_id": "VAL_REQ_ACCEPTANCE",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "MB-2.5 Conformidad (casos de prueba)",
+      "canonical_metric_id": "VAL_TEST_CONFORMITY",
+      "unit": "object"
+    }
+  ],
+  "increments": {
+    "v1.0": {
+      "release_tag": "v1.0",
+      "release_url": "https://github.com/Davyres/Practica_PSM/releases/tag/v1.0",
+      "release_date": "2026-12-13T12:51:24Z",
+      "measurements": {
+        "PLAN_EFFORT_ESTIMATED": 120,
+        "PLAN_EFFORT_ACTUAL": 140,
+        "PLAN_ISSUES_COMMITTED": 4,
+        "PLAN_ISSUES_COMPLETED": 4,
+        "PLAN_UNIT_CYCLE_TIME": 0.02,
+        "RES_EFFORT_BY_PHASE": {
+          "planning": 10,
+          "design": 22,
+          "code": 66,
+          "compile": 11,
+          "test": 25,
+          "postmortem": 6
+        },
+        "RES_DEFECT_FIX_EFFORT": 24,
+        "SIZE_LOC_TOTAL": 294,
+        "SIZE_LOC_DELTA": 294,
+        "SIZE_CLASSES_COUNT": 4,
+        "SIZE_METHODS_COUNT": 43,
+        "SIZE_WMC_TOTAL": null,
+        "SIZE_SCOPE_CHANGES": 0,
+        "QUAL_DEFECTS_INJECTED_PHASE": {
+          "planning": 0,
+          "design": 1,
+          "code": 4,
+          "compile": 0,
+          "test": 0
+        },
+        "QUAL_DEFECTS_REMOVED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 0,
+          "compile": 2,
+          "test": 3
+        },
+        "QUAL_FAILURE_COQ_PCT": 17.14,
+        "QUAL_REGRESSION_DEFECTS": null,
+        "PERF_PRODUCTIVITY_LOC_H": 126.0,
+        "PERF_ESTIMATION_ERROR_SIGNED": 16.67,
+        "PERF_ESTIMATION_ERROR_ABS": 16.67,
+        "TECH_RELEASE_INFO": {
+          "tag": "v1.0",
+          "date": "2026-12-13T12:51:24Z",
+          "commit": "b5bcc5e7fe0d4ac6a6b09bc3298e144e1af1caef"
+        },
+        "TECH_LEAD_TIME_DELIVERY": 0.41,
+        "TECH_CI_EXECUTIONS": null,
+        "VAL_REQ_ACCEPTANCE": {
+          "committed": 4,
+          "accepted": 4
+        },
+        "VAL_TEST_CONFORMITY": {
+          "passed": 10,
+          "failed": 0
+        }
+      },
+      "custom_metrics": {
+        "commitment_compliance_pct": 100.0,
+        "estimation_error_abs_minutes": 20,
+        "defect_density_per_kloc": 17.01,
+        "early_detection_rate_pct": 40.0,
+        "avg_loc_per_method": 6.84,
+        "avg_methods_per_class": 10.75,
+        "defect_resolution_mean_time_hours": null,
+        "cycle_time_note": "En v1.0 las tarjetas se movieron a In Progress al abrir cada PR; cycle time de tablero (~0.02 h) no representa el esfuerzo efectivo (140 min). Corregido en v1.1.",
+        "work_units": [
+          {
+            "issue": "#2",
+            "pr": "#13",
+            "started_utc": "2026-12-13T12:27:00Z",
+            "closed_utc": "2026-12-13T12:28:25Z",
+            "cycle_time_hours": 0.02
+          },
+          {
+            "issue": "#3",
+            "pr": "#14",
+            "started_utc": "2026-12-13T12:30:00Z",
+            "closed_utc": "2026-12-13T12:31:30Z",
+            "cycle_time_hours": 0.02
+          },
+          {
+            "issue": "#4",
+            "pr": "#15",
+            "started_utc": "2026-12-13T12:33:00Z",
+            "closed_utc": "2026-12-13T12:34:40Z",
+            "cycle_time_hours": 0.03
+          },
+          {
+            "issue": "#5",
+            "pr": "#16",
+            "started_utc": "2026-12-13T12:39:00Z",
+            "closed_utc": "2026-12-13T12:40:15Z",
+            "cycle_time_hours": 0.02
+          }
+        ]
+      }
+    },
+    "v1.1": {
+      "release_tag": "v1.1",
+      "release_url": "https://github.com/Davyres/Practica_PSM/releases/tag/v1.1",
+      "release_date": null,
+      "measurements": {
+        "PLAN_EFFORT_ESTIMATED": 100,
+        "PLAN_EFFORT_ACTUAL": 91,
+        "PLAN_ISSUES_COMMITTED": 5,
+        "PLAN_ISSUES_COMPLETED": 5,
+        "PLAN_UNIT_CYCLE_TIME": 0.23,
+        "RES_EFFORT_BY_PHASE": {
+          "planning": 11,
+          "design": 13,
+          "code": 39,
+          "compile": 7,
+          "test": 15,
+          "postmortem": 6
+        },
+        "RES_DEFECT_FIX_EFFORT": 6,
+        "SIZE_LOC_TOTAL": 471,
+        "SIZE_LOC_DELTA": 187,
+        "SIZE_CLASSES_COUNT": 5,
+        "SIZE_METHODS_COUNT": 68,
+        "SIZE_WMC_TOTAL": null,
+        "SIZE_SCOPE_CHANGES": 0,
+        "QUAL_DEFECTS_INJECTED_PHASE": {
+          "planning": 0,
+          "design": 1,
+          "code": 1,
+          "compile": 0,
+          "test": 0
+        },
+        "QUAL_DEFECTS_REMOVED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 2,
+          "compile": 0,
+          "test": 0
+        },
+        "QUAL_FAILURE_COQ_PCT": 6.59,
+        "QUAL_REGRESSION_DEFECTS": 0,
+        "PERF_PRODUCTIVITY_LOC_H": 123.3,
+        "PERF_ESTIMATION_ERROR_SIGNED": -9.0,
+        "PERF_ESTIMATION_ERROR_ABS": 9.0,
+        "TECH_RELEASE_INFO": {
+          "tag": "v1.1",
+          "date": null,
+          "commit": null
+        },
+        "TECH_LEAD_TIME_DELIVERY": null,
+        "TECH_CI_EXECUTIONS": null,
+        "VAL_REQ_ACCEPTANCE": {
+          "committed": 5,
+          "accepted": 5
+        },
+        "VAL_TEST_CONFORMITY": {
+          "passed": 20,
+          "failed": 0
+        }
+      },
+      "custom_metrics": {
+        "commitment_compliance_pct": 100.0,
+        "estimation_error_abs_minutes": 9,
+        "loc_breakdown_pdash": {
+          "base": 294,
+          "deleted": 1,
+          "modified": 9,
+          "added": 178,
+          "added_and_modified": 187,
+          "net_delta": 177,
+          "total": 471
+        },
+        "defect_density_added_modified_per_kloc": 10.7,
+        "defect_density_total_per_kloc": 4.25,
+        "early_detection_rate_pct": 100.0,
+        "avg_loc_per_method": 6.93,
+        "avg_methods_per_class": 13.6,
+        "defect_resolution_mean_time_hours": null,
+        "improvement_hypothesis_results": {
+          "H1_quality_rework": "Confirmada: %Retrabajo bajó de 17.14% a 6.59% (<=15%), detección temprana subió de 40% a 100% (>=50%) gracias a checklist M1, y 0 fallos de regresión en v1.0 (10/10).",
+          "H2_estimation_accuracy": "Confirmada: |EPE| bajó de 16.67% (Mejorable) a 9.00% (Óptimo <=15%) tras recalibración basada en v1.0."
+        },
+        "work_units": [
+          {
+            "issue": "#6",
+            "pr": "#17",
+            "started_utc": "2026-12-16T12:30:57Z",
+            "closed_utc": "2026-12-16T12:48:19Z",
+            "cycle_time_hours": 0.29
+          },
+          {
+            "issue": "#7",
+            "pr": "#18",
+            "started_utc": "2026-12-16T12:49:12Z",
+            "closed_utc": "2026-12-16T13:06:00Z",
+            "cycle_time_hours": 0.28
+          },
+          {
+            "issue": "#8",
+            "pr": "#19",
+            "started_utc": "2026-12-16T13:06:57Z",
+            "closed_utc": "2026-12-16T13:19:33Z",
+            "cycle_time_hours": 0.21
+          },
+          {
+            "issue": "#9",
+            "pr": "#20",
+            "started_utc": "2026-12-16T13:20:09Z",
+            "closed_utc": "2026-12-16T13:33:03Z",
+            "cycle_time_hours": 0.22
+          },
+          {
+            "issue": "#10",
+            "pr": "#21",
+            "started_utc": "2026-12-16T13:33:46Z",
+            "closed_utc": null,
+            "cycle_time_hours": null
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,903 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN"
+    "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<title>Diferencias de LOC</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<style type="text/css">
+
+body {
+    background-color: #ffffff;
+}
+
+div.metrics table {
+    margin-bottom: 2em;
+}
+div.metrics table td {
+    white-space: nowrap;
+}
+
+div.metrics table td span.setHelp {
+    padding-right: 21px;
+    text-decoration: none;
+}
+div.metrics table td:hover span.setHelp {
+    cursor: move;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAANkE3LLaAgAAAaFJREFUeJyFkb9OG0EQh781B3JzioR0Ig0SFPAEiRQ3KIpsCVkUQMEDIAoQFFGq0FDQhIoOKUqRgi5FuhTs5QFMHiA0NAdGIHH8Mzmi4DMzKWyfOXyX/KrdmdlvfzNjyNHG+3faPW9ubZu8Ogdgbf5Fufpy/Hs3uN8YZXZhBYDb6BxAXz2rJ4+Wt/zh40bjGsAAfP6wqdMlD4CPe4fMLqxwG51zGZ4BcBQE3ISnLE9PALBXC1lc3zCJAwDnd/uHtaki9YNPuIDbyY2NACMD3JwcdCJeuoXHCq/uuPCqeS0zGn7rn8FjnXhV3ryewhkqpuK+71MqlajVgPqPbMDF1S/wwJjsobuu24a0r4NAXOgm72PJtZ0FsdY2Uw7iuJUUiQgFBdUetFKp4Pt+HzA9g451hfaCtZdSVcrlMsYYjDEJLBugioqiqjyViOA4vWdPttABiCAiqRa6sH8D5CEpilst0PRgVbVvQw7Al6+7b39OPq82Y7mbWZqZu2/GUhwYKoj0b0Y1u7VE1lqNouiP/kfWWs2YAQRBsArs5H+ROFkH+Att99BK1T3CFwAAAABJRU5ErkJggg==");
+    background-position: center right;
+    background-repeat: no-repeat;
+}
+
+pre {
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+table.locDiff td {
+    white-space: pre;
+    font-family: monospace;
+    font-size: 10pt;
+}
+span.comment {
+    color: #32cd32;
+}
+
+td.locBaseHdr {
+    width: 9px;
+}
+
+td.locDelHdr {
+    background-color: #ff0000;
+    width: 9px;
+}
+td.locDelBody {
+    text-decoration: line-through;
+    color: #ff0000;
+}
+td.locDelBody span.comment {
+    color: #ff00ff;
+}
+
+td.locAddHdr {
+    background-color: #0000ff;
+    width: 9px;
+}
+td.locAddBody {
+    color: #0000ff;
+    font-weight: bold;
+}
+td.locAddBody span.comment {
+    color: #32cdcc;
+}
+
+tr.collapsed, td.expArrowHdr {
+    background-color: #e9e9e9;
+}
+pre.collapsedPlaceholder {
+    padding: 6pt 0px 4pt 0px;
+    color: #e9e9e9;
+}
+tr.collapsed pre.collapsibleText, tr.expanded pre.collapsedPlaceholder {
+    display: none;
+}
+
+td.expArrowHdr {
+    position: relative;
+    width: 9px;
+}
+a.topExpArrow, a.botExpArrow {
+    position: absolute;
+    text-decoration: none;
+    width: 9px;
+}
+a.topExpArrow {
+    top: 0px;
+}
+a.botExpArrow {
+    bottom: 0px;
+}
+tr.expanded td.expArrowHdr a {
+    height: 20px;
+}
+
+tr.collapsed a.topExpArrow, tr.expanded a.botExpArrow {
+    background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAUCAYAAABBECfmAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH5AUfFDci39PR8QAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAc0lEQVQoz+XQMQ7CQAxE0bcLPZQUNIgLQWGJPWPOREfDHZBC46AQlhNkmpH17RnJzBQR43yuM7BP3/1AXNMvPdgWrmTUAQ9s8MJxGIbndBkJYJvzJ7b5VoMSESfcp4rUiHPNrbK4LLjVTqRu1d8P9bQW+AZ2vRN3KG0GwgAAAABJRU5ErkJggg==") no-repeat top center;
+}
+
+tr.expanded a.topExpArrow, tr.collapsed a.botExpArrow {
+    background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAUCAYAAABBECfmAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH5AUfFDcywmTBlQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAcUlEQVQoz+WSuw2AMAxEH5mHdTxjkK6ABaCFngFoYQdQKAhSZAELcI19evJPMhQys1T6wIf+Aiszm4H6gc0BiC+F8YbJgQQ0QdICTA6OkpZ7Id86ltsKOHK+Z39BSSswZNhL2vyd0Y8oYZtj93iYf5MTGsEhc97pjTAAAAAASUVORK5CYII=") no-repeat bottom center;
+}
+
+</style>
+
+<!-- IE 7 and below do not support "data:" URLs, so we offer an alternative -->
+<!--[if lte IE 7]><style type="text/css">
+    div.metrics table td:hover span.setHelp {
+        background-image: url("http://www.processdash.com/diffSetHelpIcon");
+    }
+</style><![endif]-->
+
+<script language="JavaScript">
+
+function expArrowClicked(link, scroll) {
+    var row = link.parentNode.parentNode;
+    var preHeight = row.offsetHeight;
+    var preY = window.scrollY;
+    if (row.className == "collapsed") {
+        row.className = "expanded";
+    } else {
+        row.className = "collapsed";
+    }
+    var postHeight = row.offsetHeight;
+    if (scroll) {
+        window.scrollTo(0, preY + postHeight - preHeight);
+    }
+}
+
+</script>
+</head><body>
+<h1>Diferencias de LOC</h1>
+<div class='metrics'><table border><tr><th>Archivos Agregados:</th><th>Total</th><th>Tipo</th></tr>
+<tr><td><a href="#diffFile:B0:D0:M0:A72:T72:ahorcado_2fCompetenciaDosJugadores.java">ahorcado/CompetenciaDosJugadores.java<span title="Arrastre y deje esta liga sobre un renglón del formulario de Tamaños Estimados para aplicar a la cuenta actual." class="setHelp">&nbsp;</span></a></td><td>72</td><td>C</td></tr>
+</table>
+<table border><tr><th>Archivos Modificados:</th><th>Base</th><th>Borradas</th><th>Modificadas</th><th>Agr</th><th>Total</th><th>Tipo</th></tr>
+<tr><td><a href="#diffFile:B100:D1:M7:A90:T189:ahorcado_2fAhorcadoApp.java">ahorcado/AhorcadoApp.java<span title="Arrastre y deje esta liga sobre un renglón del formulario de Tamaños Estimados para aplicar a la cuenta actual." class="setHelp">&nbsp;</span></a></td><td>100</td><td>1</td><td>7</td><td>90</td><td>189</td><td>C</td></tr>
+<tr><td><a href="#diffFile:B62:D0:M1:A4:T66:ahorcado_2fBancoPalabras.java">ahorcado/BancoPalabras.java<span title="Arrastre y deje esta liga sobre un renglón del formulario de Tamaños Estimados para aplicar a la cuenta actual." class="setHelp">&nbsp;</span></a></td><td>62</td><td>0</td><td>1</td><td>4</td><td>66</td><td>C</td></tr>
+<tr><td><a href="#diffFile:B104:D0:M1:A12:T116:ahorcado_2fPartidaAhorcado.java">ahorcado/PartidaAhorcado.java<span title="Arrastre y deje esta liga sobre un renglón del formulario de Tamaños Estimados para aplicar a la cuenta actual." class="setHelp">&nbsp;</span></a></td><td>104</td><td>0</td><td>1</td><td>12</td><td>116</td><td>C</td></tr>
+</table>
+<table border><tr><th>Archivos sin cambio:</th><th>Base</th><th>Tipo</th></tr>
+<tr><td><a href="#diffFile:B28:D0:M0:A0:T28:ahorcado_2fDibujoAhorcado.java">ahorcado/DibujoAhorcado.java<span title="Arrastre y deje esta liga sobre un renglón del formulario de Tamaños Estimados para aplicar a la cuenta actual." class="setHelp">&nbsp;</span></a></td><td>28</td><td>C</td></tr>
+</table>
+<table border>
+<tr><td>Base:&nbsp;</td><td>294</td></tr>
+<tr><td>Borradas:&nbsp;</td><td>1</td></tr>
+<tr><td>Modificadas:&nbsp;</td><td>9</td></tr>
+<tr><td>Agregada:&nbsp;</td><td>178</td></tr>
+<tr><td>Nuevas &amp; Cambiadas:&nbsp;</td><td>187</td></tr>
+<tr><td>Total:&nbsp;</td><td>471</td></tr>
+</table></div><hr>
+<div id="diffFile:B100:D1:M7:A90:T189:ahorcado_2fAhorcadoApp.java" title="ahorcado/AhorcadoApp.java"><h2>ahorcado/AhorcadoApp.java</h2>
+<table class='locDiff' cellpadding=0 cellspacing=0 border=0>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>package ahorcado;
+&nbsp;</pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>import java.io.Console;</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>import java.util.Scanner;
+
+<span class='comment'>/**</span></pre></td></tr>
+<tr><td class='locDelHdr'>&nbsp;</td><td class='locDelBody'><pre><span class='comment'> * Punto de entrada por consola para el juego del ahorcado (v1.0 - jugador contra sistema).</span></pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre><span class='comment'> * Punto de entrada por consola para el juego del ahorcado (v1.1).</span>
+<span class='comment'> * Soporta modo individual (jugador contra sistema) y modo competición</span>
+<span class='comment'> * entre dos jugadores alternando roles.</span></pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre><span class='comment'> */</span>
+public class AhorcadoApp {
+&nbsp;</pre></td></tr>
+<tr class='collapsed'><td class='expArrowHdr'><a class='topExpArrow' href='#' onclick='expArrowClicked(this, false); return false'>&nbsp;</a><a class='botExpArrow' href='#' onclick='expArrowClicked(this, true); return false'>&nbsp;</a></td><td><pre class='collapsedPlaceholder'>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre><pre class='collapsibleText'>    private final BancoPalabras bancoPalabras;
+    private final DibujoAhorcado dibujoAhorcado;
+    private final Scanner entrada;
+    private int partidasJugadas;
+    private int partidasGanadas;
+
+    public AhorcadoApp() {
+        this.bancoPalabras = new BancoPalabras();
+        this.dibujoAhorcado = new DibujoAhorcado();
+        this.entrada = new Scanner(System.in);
+        this.partidasJugadas = 0;
+        this.partidasGanadas = 0;
+    }</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>&nbsp;
+    public void iniciar() {
+        mostrarCabecera();</pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>        int modo = seleccionarModo();
+        if (modo == 2) {
+            iniciarModoDosJugadores();
+        } else if (modo == 1) {
+            iniciarModoIndividual();
+        }
+    }
+
+    private int seleccionarModo() {
+        while (true) {
+            System.out.println(&quot;Selecciona modo de juego:&quot;);
+            System.out.println(&quot;  1. Modo individual (jugador contra sistema)&quot;);
+            System.out.println(&quot;  2. Competición entre dos jugadores&quot;);
+            System.out.print(&quot;Opción (1/2): &quot;);
+            if (!entrada.hasNextLine()) {
+                return 0;
+            }
+            String opcion = entrada.nextLine().trim();
+            if (opcion.equals(&quot;1&quot;) || opcion.equals(&quot;2&quot;)) {
+                return Integer.parseInt(opcion);
+            }
+            System.out.println(&quot;Opción no válida. Introduce 1 o 2.&quot;);
+        }
+    }
+
+    private void iniciarModoIndividual() {
+        System.out.println(&quot;Diccionario cargado: &quot; + bancoPalabras.obtenerTotalPalabras() + &quot; palabras.&quot;);</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>        boolean continuar = true;
+        while (continuar) {
+            jugarPartidaIndividual();
+            continuar = preguntarNuevaPartida();
+        }
+        mostrarResumenSesion();
+    }
+&nbsp;</pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>    private void iniciarModoDosJugadores() {
+        System.out.println(&quot;\n--- Competición entre dos jugadores (al mejor de &quot;
+                + CompetenciaDosJugadores.MAX_PARTIDAS + &quot; partidas) ---&quot;);
+        String j1 = leerNombreJugador(&quot;Jugador 1&quot;);
+        String j2 = leerNombreJugador(&quot;Jugador 2&quot;);
+        CompetenciaDosJugadores competencia = new CompetenciaDosJugadores(j1, j2);
+        while (!competencia.haTerminado()) {
+            if (!jugarRondaCompetencia(competencia)) {
+                return;
+            }
+        }
+        mostrarResultadoCompetencia(competencia);
+    }
+
+    private boolean jugarRondaCompetencia(CompetenciaDosJugadores competencia) {
+        String proponente = competencia.obtenerProponente();
+        String adivinador = competencia.obtenerAdivinador();
+        System.out.println(&quot;\n=== RONDA &quot; + competencia.getRondaActual() + &quot;/&quot;
+                + CompetenciaDosJugadores.MAX_PARTIDAS
+                + &quot; | Marcador: &quot; + competencia.obtenerMarcador() + &quot; ===&quot;);
+        System.out.println(&quot;Propone palabra: &quot; + proponente + &quot; | Adivina: &quot; + adivinador);
+        String palabraSecreta = leerPalabraSecretaOculta(proponente);
+        if (palabraSecreta == null) {
+            return false;
+        }
+        PartidaAhorcado partida = new PartidaAhorcado(palabraSecreta);
+        ejecutarTurnos(partida);
+        if (!partida.estaFinalizada()) {
+            return false;
+        }
+        mostrarResultadoFinal(partida);
+        String ganadorRonda = competencia.registrarResultadoRonda(partida.estaAdivinada());
+        System.out.println(&quot;Punto de la ronda para: &quot; + ganadorRonda
+                + &quot; | Marcador actual: &quot; + competencia.obtenerMarcador());
+        return true;
+    }
+
+    private void mostrarResultadoCompetencia(CompetenciaDosJugadores competencia) {
+        System.out.println(&quot;\n==========================================&quot;);
+        System.out.println(&quot;     FIN DE LA COMPETICIÓN (MEJOR DE 5)   &quot;);
+        System.out.println(&quot;  ¡GANADOR: &quot; + competencia.obtenerGanador() + &quot;!&quot;);
+        System.out.println(&quot;  &quot; + competencia.obtenerResumenCompetencia());
+        System.out.println(&quot;==========================================&quot;);
+    }
+
+    private String leerNombreJugador(String defecto) {
+        System.out.print(&quot;Nombre de &quot; + defecto + &quot; (Enter para '&quot; + defecto + &quot;'): &quot;);
+        if (!entrada.hasNextLine()) {
+            return defecto;
+        }
+        String nombre = entrada.nextLine().trim();
+        return nombre.isEmpty() ? defecto : nombre;
+    }
+
+    private String leerPalabraSecretaOculta(String proponente) {
+        Console consola = System.console();
+        while (true) {
+            String palabra;
+            if (consola != null) {
+                char[] chars = consola.readPassword(
+                        proponente + &quot;, introduce la palabra secreta (oculta): &quot;);
+                if (chars == null) {
+                    return null;
+                }
+                palabra = new String(chars);
+            } else {
+                System.out.print(proponente + &quot;, introduce la palabra secreta (sin que mire el rival): &quot;);
+                if (!entrada.hasNextLine()) {
+                    return null;
+                }
+                palabra = entrada.nextLine();
+                limpiarPantallaConsola();
+            }
+            if (BancoPalabras.esPalabraValida(palabra)) {
+                return BancoPalabras.normalizarPalabra(palabra);
+            }
+            System.out.println(&quot;Palabra no válida. Debe contener solo letras alfabéticas.&quot;);
+        }
+    }
+
+    private void limpiarPantallaConsola() {
+        for (int i = 0; i &lt; 30; i++) {
+            System.out.println();
+        }
+    }
+&nbsp;</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>    private void jugarPartidaIndividual() {
+        String palabra = bancoPalabras.seleccionarPalabraAleatoria();
+        PartidaAhorcado partida = new PartidaAhorcado(palabra);</pre></td></tr>
+<tr class='collapsed'><td class='expArrowHdr'><a class='topExpArrow' href='#' onclick='expArrowClicked(this, false); return false'>&nbsp;</a><a class='botExpArrow' href='#' onclick='expArrowClicked(this, true); return false'>&nbsp;</a></td><td><pre class='collapsedPlaceholder'>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre><pre class='collapsibleText'>        ejecutarTurnos(partida);
+        if (partida.estaFinalizada()) {
+            mostrarResultadoFinal(partida);
+            actualizarEstadisticas(partida);
+        }
+    }
+
+    private void ejecutarTurnos(PartidaAhorcado partida) {
+        while (!partida.estaFinalizada()) {
+            mostrarEstadoTablero(partida);
+            Character letra = leerLetra();</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>            if (letra == null) {
+                return;
+            }</pre></td></tr>
+<tr><td class='locDelHdr'>&nbsp;</td><td class='locDelBody'><pre>            boolean acierto = partida.intentarLetra(letra);
+            mostrarMensajeTurno(letra, acierto);</pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>            PartidaAhorcado.ResultadoIntento resultado = partida.evaluarLetra(letra);
+            mostrarMensajeTurno(letra, resultado);</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>        }
+        mostrarEstadoTablero(partida);
+    }</pre></td></tr>
+<tr class='collapsed'><td class='expArrowHdr'><a class='topExpArrow' href='#' onclick='expArrowClicked(this, false); return false'>&nbsp;</a><a class='botExpArrow' href='#' onclick='expArrowClicked(this, true); return false'>&nbsp;</a></td><td><pre class='collapsedPlaceholder'>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre><pre class='collapsibleText'>&nbsp;
+    private void mostrarEstadoTablero(PartidaAhorcado partida) {
+        System.out.println();
+        System.out.println(dibujoAhorcado.obtenerDibujo(partida.getErrores()));
+        System.out.println(&quot;Palabra (&quot; + partida.getLongitudPalabra() + &quot; letras): &quot;
+                + partida.obtenerPalabraOculta());
+        System.out.println(dibujoAhorcado.formatearEstadoIntentos(
+                partida.getErrores(), PartidaAhorcado.MAX_ERRORES));
+        System.out.println(&quot;Letras falladas: &quot;
+                + dibujoAhorcado.formatearLetrasFalladas(partida.getLetrasFalladas()));
+    }
+
+    private Character leerLetra() {
+        while (true) {
+            System.out.print(&quot;Introduce una letra: &quot;);
+            if (!entrada.hasNextLine()) {
+                return null;
+            }
+            String linea = entrada.nextLine().trim();
+            if (linea.length() == 1 &amp;&amp; PartidaAhorcado.esLetraValida(linea.charAt(0))) {
+                return PartidaAhorcado.normalizarLetra(linea.charAt(0));
+            }
+            System.out.println(&quot;Entrada no válida. Introduce exactamente una letra (A-Z).&quot;);</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>        }
+    }
+&nbsp;</pre></td></tr>
+<tr><td class='locDelHdr'>&nbsp;</td><td class='locDelBody'><pre>    private void mostrarMensajeTurno(char letra, boolean acierto) {
+        if (acierto) {</pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>    private void mostrarMensajeTurno(char letra, PartidaAhorcado.ResultadoIntento resultado) {
+        switch (resultado) {
+            case ACIERTO:</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>                System.out.println(&quot;Acierto: la letra '&quot; + letra + &quot;' aparece en la palabra.&quot;);</pre></td></tr>
+<tr><td class='locDelHdr'>&nbsp;</td><td class='locDelBody'><pre>        } else {</pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>                break;
+            case FALLO:</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>                System.out.println(&quot;Fallo: la letra '&quot; + letra + &quot;' no está en la palabra.&quot;);</pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>                break;
+            case REPETIDA:
+                System.out.println(&quot;Aviso: la letra '&quot; + letra
+                        + &quot;' ya fue introducida anteriormente. No consume intento.&quot;);
+                break;</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>        }
+    }
+&nbsp;</pre></td></tr>
+<tr class='collapsed'><td class='expArrowHdr'><a class='topExpArrow' href='#' onclick='expArrowClicked(this, false); return false'>&nbsp;</a><a class='botExpArrow' href='#' onclick='expArrowClicked(this, true); return false'>&nbsp;</a></td><td><pre class='collapsedPlaceholder'>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre><pre class='collapsibleText'>    private void mostrarResultadoFinal(PartidaAhorcado partida) {
+        System.out.println();
+        System.out.println(&quot;------------------------------------------&quot;);
+        if (partida.estaAdivinada()) {
+            System.out.println(&quot;¡VICTORIA! Has adivinado la palabra: &quot; + partida.getPalabraSecreta());
+        } else {
+            System.out.println(&quot;DERROTA. Has agotado los &quot; + PartidaAhorcado.MAX_ERRORES + &quot; intentos fallidos.&quot;);
+            System.out.println(&quot;La palabra secreta era: &quot; + partida.getPalabraSecreta());
+        }
+        System.out.println(partida.obtenerResumenFinal());
+        System.out.println(&quot;------------------------------------------&quot;);
+    }
+
+    private void actualizarEstadisticas(PartidaAhorcado partida) {
+        partidasJugadas++;
+        if (partida.estaAdivinada()) {
+            partidasGanadas++;
+        }
+    }
+
+    private boolean preguntarNuevaPartida() {
+        while (true) {
+            System.out.print(&quot;¿Deseas jugar otra partida? (S/N): &quot;);
+            if (!entrada.hasNextLine()) {
+                return false;
+            }
+            String respuesta = entrada.nextLine().trim().toUpperCase();
+            if (respuesta.equals(&quot;S&quot;) || respuesta.equals(&quot;SI&quot;)) {
+                return true;
+            }
+            if (respuesta.equals(&quot;N&quot;) || respuesta.equals(&quot;NO&quot;)) {
+                return false;
+            }
+            System.out.println(&quot;Por favor, responde con 'S' o 'N'.&quot;);
+        }
+    }
+
+    private void mostrarResumenSesion() {
+        int perdidas = partidasJugadas - partidasGanadas;
+        System.out.println();
+        System.out.println(&quot;Fin de la sesión. Partidas jugadas: &quot; + partidasJugadas
+                + &quot; | Ganadas: &quot; + partidasGanadas
+                + &quot; | Perdidas: &quot; + perdidas);
+    }</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>&nbsp;
+    private void mostrarCabecera() {
+        System.out.println(&quot;==========================================&quot;);</pre></td></tr>
+<tr><td class='locDelHdr'>&nbsp;</td><td class='locDelBody'><pre>        System.out.println(&quot;       JUEGO DEL AHORCADO - v1.0          &quot;);
+        System.out.println(&quot;   Modo individual (jugador vs sistema)   &quot;);</pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>        System.out.println(&quot;       JUEGO DEL AHORCADO - v1.1          &quot;);
+        System.out.println(&quot;  Individual (vs sistema) y 2 Jugadores   &quot;);</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>        System.out.println(&quot;==========================================&quot;);</pre></td></tr>
+<tr><td class='locDelHdr'>&nbsp;</td><td class='locDelBody'><pre>        System.out.println(&quot;Diccionario cargado: &quot; + bancoPalabras.obtenerTotalPalabras() + &quot; palabras.&quot;);</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>    }
+
+    public static void main(String[] args) {</pre></td></tr>
+<tr class='collapsed'><td class='expArrowHdr'><a class='topExpArrow' href='#' onclick='expArrowClicked(this, false); return false'>&nbsp;</a><a class='botExpArrow' href='#' onclick='expArrowClicked(this, true); return false'>&nbsp;</a></td><td><pre class='collapsedPlaceholder'>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre><pre class='collapsibleText'>        AhorcadoApp app = new AhorcadoApp();
+        app.iniciar();
+    }
+}</pre></td></tr>
+</table></div>
+<hr>
+<div id="diffFile:B62:D0:M1:A4:T66:ahorcado_2fBancoPalabras.java" title="ahorcado/BancoPalabras.java"><h2>ahorcado/BancoPalabras.java</h2>
+<table class='locDiff' cellpadding=0 cellspacing=0 border=0>
+<tr class='collapsed'><td class='expArrowHdr'><a class='topExpArrow' href='#' onclick='expArrowClicked(this, false); return false'>&nbsp;</a><a class='botExpArrow' href='#' onclick='expArrowClicked(this, true); return false'>&nbsp;</a></td><td><pre class='collapsedPlaceholder'>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre><pre class='collapsibleText'>package ahorcado;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
+
+<span class='comment'>/**</span>
+<span class='comment'> * Gestiona el conjunto predefinido de palabras disponibles para el modo</span>
+<span class='comment'> * individual (jugador contra el sistema) del juego del ahorcado.</span>
+<span class='comment'> */</span>
+public class BancoPalabras {
+
+    private static final List&lt;String&gt; PALABRAS_PREDEFINIDAS = Collections.unmodifiableList(
+        Arrays.asList(
+            &quot;ALGORITMO&quot;,
+            &quot;COMPILADOR&quot;,
+            &quot;PROGRAMACION&quot;,
+            &quot;ESTRUCTURA&quot;,
+            &quot;METRICA&quot;,
+            &quot;CALIDAD&quot;,
+            &quot;PROCESO&quot;,
+            &quot;ESTIMACION&quot;,
+            &quot;REPOSITORIO&quot;,
+            &quot;ITERACION&quot;,
+            &quot;SOFTWARE&quot;,
+            &quot;ARQUITECTURA&quot;,
+            &quot;HERENCIA&quot;,
+            &quot;INTERFAZ&quot;,
+            &quot;EXCEPCION&quot;,
+            &quot;PAQUETE&quot;,
+            &quot;VARIABLE&quot;,
+            &quot;CONSTANTE&quot;,
+            &quot;DEPURACION&quot;,
+            &quot;PRUEBAS&quot;,
+            &quot;DEFECTO&quot;,
+            &quot;MODULO&quot;,
+            &quot;OBJETO&quot;,
+            &quot;CLASE&quot;,
+            &quot;METODO&quot;
+        )
+    );
+
+    private final Random generador;
+
+    public BancoPalabras() {
+        this(new Random());
+    }
+
+    public BancoPalabras(Random generador) {
+        if (generador == null) {
+            throw new IllegalArgumentException(&quot;El generador aleatorio no puede ser nulo.&quot;);
+        }
+        this.generador = generador;
+    }
+
+    public String seleccionarPalabraAleatoria() {
+        int indice = generador.nextInt(PALABRAS_PREDEFINIDAS.size());
+        return PALABRAS_PREDEFINIDAS.get(indice);
+    }
+
+    public int obtenerTotalPalabras() {
+        return PALABRAS_PREDEFINIDAS.size();
+    }
+
+    public List&lt;String&gt; obtenerCatalogo() {
+        return PALABRAS_PREDEFINIDAS;
+    }
+
+    public static String normalizarPalabra(String palabra) {</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>        if (palabra == null) {
+            return &quot;&quot;;
+        }</pre></td></tr>
+<tr><td class='locDelHdr'>&nbsp;</td><td class='locDelBody'><pre>        return palabra.trim().toUpperCase();</pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>        String limpia = palabra.trim().toUpperCase();
+        StringBuilder sb = new StringBuilder(limpia.length());
+        for (int i = 0; i &lt; limpia.length(); i++) {
+            sb.append(PartidaAhorcado.normalizarLetra(limpia.charAt(i)));
+        }
+        return sb.toString();</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>    }
+
+    public static boolean esPalabraValida(String palabra) {</pre></td></tr>
+<tr class='collapsed'><td class='expArrowHdr'><a class='topExpArrow' href='#' onclick='expArrowClicked(this, false); return false'>&nbsp;</a><a class='botExpArrow' href='#' onclick='expArrowClicked(this, true); return false'>&nbsp;</a></td><td><pre class='collapsedPlaceholder'>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre><pre class='collapsibleText'>        String limpia = normalizarPalabra(palabra);
+        if (limpia.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i &lt; limpia.length(); i++) {
+            char c = limpia.charAt(i);
+            if (!Character.isLetter(c)) {
+                return false;
+            }
+        }
+        return true;
+    }
+}</pre></td></tr>
+</table></div>
+<hr>
+<div id="diffFile:B0:D0:M0:A72:T72:ahorcado_2fCompetenciaDosJugadores.java" title="ahorcado/CompetenciaDosJugadores.java"><h2>ahorcado/CompetenciaDosJugadores.java</h2>
+<table class='locDiff' cellpadding=0 cellspacing=0 border=0>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>package ahorcado;
+
+<span class='comment'>/**</span>
+<span class='comment'> * Gestiona una competición del juego del ahorcado entre dos jugadores al mejor</span>
+<span class='comment'> * de cinco partidas, alternando los roles de proponente y adivinador y</span>
+<span class='comment'> * acumulando los resultados hasta determinar el ganador.</span>
+<span class='comment'> */</span>
+public class CompetenciaDosJugadores {
+
+    public static final int MAX_PARTIDAS = 5;
+    public static final int VICTORIAS_PARA_GANAR = 3;
+
+    private final String jugador1;
+    private final String jugador2;
+    private int rondaActual;
+    private int rondasJugadas;
+    private int puntosJugador1;
+    private int puntosJugador2;
+
+    public CompetenciaDosJugadores(String jugador1, String jugador2) {
+        this.jugador1 = normalizarNombre(jugador1, &quot;Jugador 1&quot;);
+        this.jugador2 = normalizarNombre(jugador2, &quot;Jugador 2&quot;);
+        this.rondaActual = 1;
+        this.rondasJugadas = 0;
+        this.puntosJugador1 = 0;
+        this.puntosJugador2 = 0;
+    }
+
+    private static String normalizarNombre(String nombre, String porDefecto) {
+        if (nombre == null || nombre.trim().isEmpty()) {
+            return porDefecto;
+        }
+        return nombre.trim();
+    }
+
+    public String obtenerProponente() {
+        return (rondaActual % 2 == 1) ? jugador1 : jugador2;
+    }
+
+    public String obtenerAdivinador() {
+        return (rondaActual % 2 == 1) ? jugador2 : jugador1;
+    }
+
+    public String registrarResultadoRonda(boolean adivinadaPorAdivinador) {
+        if (haTerminado()) {
+            throw new IllegalStateException(&quot;La competición al mejor de cinco ya ha finalizado.&quot;);
+        }
+        boolean proponeJugador1 = (rondaActual % 2 == 1);
+        boolean ganaJugador1 = proponeJugador1 ? !adivinadaPorAdivinador : adivinadaPorAdivinador;
+        String ganadorRonda;
+        if (ganaJugador1) {
+            puntosJugador1++;
+            ganadorRonda = jugador1;
+        } else {
+            puntosJugador2++;
+            ganadorRonda = jugador2;
+        }
+        rondasJugadas++;
+        if (!haTerminado()) {
+            rondaActual++;
+        }
+        return ganadorRonda;
+    }
+
+    public boolean haTerminado() {
+        return puntosJugador1 &gt;= VICTORIAS_PARA_GANAR
+                || puntosJugador2 &gt;= VICTORIAS_PARA_GANAR
+                || rondasJugadas &gt;= MAX_PARTIDAS;
+    }
+
+    public String obtenerGanador() {
+        if (!haTerminado()) {
+            return null;
+        }
+        if (puntosJugador1 &gt; puntosJugador2) {
+            return jugador1;
+        }
+        if (puntosJugador2 &gt; puntosJugador1) {
+            return jugador2;
+        }
+        return null;
+    }
+
+    public String obtenerMarcador() {
+        return jugador1 + &quot; &quot; + puntosJugador1 + &quot; - &quot; + puntosJugador2 + &quot; &quot; + jugador2;
+    }
+
+    public String obtenerResumenCompetencia() {
+        String ganador = obtenerGanador();
+        String estado = (ganador != null) ? &quot;Ganador: &quot; + ganador : &quot;En curso&quot;;
+        return estado + &quot; | Marcador: &quot; + obtenerMarcador()
+                + &quot; | Rondas jugadas: &quot; + rondasJugadas + &quot;/&quot; + MAX_PARTIDAS;
+    }
+
+    public int getRondaActual() {
+        return rondaActual;
+    }
+
+    public int getRondasJugadas() {
+        return rondasJugadas;
+    }
+
+    public int getPuntosJugador1() {
+        return puntosJugador1;
+    }
+
+    public int getPuntosJugador2() {
+        return puntosJugador2;
+    }
+
+    public String getJugador1() {
+        return jugador1;
+    }
+
+    public String getJugador2() {
+        return jugador2;
+    }
+}</pre></td></tr>
+</table></div>
+<hr>
+<div id="diffFile:B28:D0:M0:A0:T28:ahorcado_2fDibujoAhorcado.java" title="ahorcado/DibujoAhorcado.java"><h2>ahorcado/DibujoAhorcado.java</h2>
+<table class='locDiff' cellpadding=0 cellspacing=0 border=0>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>package ahorcado;
+
+import java.util.List;
+
+<span class='comment'>/**</span>
+<span class='comment'> * Genera la representación progresiva en texto (arte ASCII) del ahorcado</span>
+<span class='comment'> * desde 0 hasta 6 intentos fallidos.</span>
+<span class='comment'> */</span>
+public class DibujoAhorcado {
+
+    public static final int MAX_FALLOS = 6;
+
+    private static final String[] ESTADOS = {
+        &quot;  +---+\n  |   |\n      |\n      |\n      |\n      |\n=========&quot;,
+        &quot;  +---+\n  |   |\n  O   |\n      |\n      |\n      |\n=========&quot;,
+        &quot;  +---+\n  |   |\n  O   |\n  |   |\n      |\n      |\n=========&quot;,
+        &quot;  +---+\n  |   |\n  O   |\n /|   |\n      |\n      |\n=========&quot;,
+        &quot;  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n      |\n=========&quot;,
+        &quot;  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n      |\n=========&quot;,
+        &quot;  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n      |\n=========&quot;
+    };
+
+    public String obtenerDibujo(int errores) {
+        int indice = Math.max(0, Math.min(errores, MAX_FALLOS));
+        return ESTADOS[indice];
+    }
+
+    public String formatearEstadoIntentos(int errores, int maxErrores) {
+        int restantes = Math.max(0, maxErrores - errores);
+        return &quot;Errores: &quot; + errores + &quot;/&quot; + maxErrores + &quot; | Intentos restantes: &quot; + restantes;
+    }
+
+    public String formatearLetrasFalladas(List&lt;Character&gt; letrasFalladas) {
+        if (letrasFalladas == null || letrasFalladas.isEmpty()) {
+            return &quot;Ninguna&quot;;
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i &lt; letrasFalladas.size(); i++) {
+            if (i &gt; 0) {
+                sb.append(&quot;, &quot;);
+            }
+            sb.append(letrasFalladas.get(i));
+        }
+        return sb.toString();
+    }
+}</pre></td></tr>
+</table></div>
+<hr>
+<div id="diffFile:B104:D0:M1:A12:T116:ahorcado_2fPartidaAhorcado.java" title="ahorcado/PartidaAhorcado.java"><h2>ahorcado/PartidaAhorcado.java</h2>
+<table class='locDiff' cellpadding=0 cellspacing=0 border=0>
+<tr class='collapsed'><td class='expArrowHdr'><a class='topExpArrow' href='#' onclick='expArrowClicked(this, false); return false'>&nbsp;</a><a class='botExpArrow' href='#' onclick='expArrowClicked(this, true); return false'>&nbsp;</a></td><td><pre class='collapsedPlaceholder'>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre><pre class='collapsibleText'>package ahorcado;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+<span class='comment'>/**</span>
+<span class='comment'> * Representa el estado y las reglas de una partida del juego del ahorcado.</span>
+<span class='comment'> */</span>
+public class PartidaAhorcado {
+
+    public static final int MAX_ERRORES = 6;
+
+    public enum EstadoPartida {
+        EN_CURSO,
+        VICTORIA,</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>        DERROTA
+    }
+&nbsp;</pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>    public enum ResultadoIntento {
+        ACIERTO,
+        FALLO,
+        REPETIDA
+    }
+&nbsp;</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>    private final String palabraSecreta;
+    private final char[] progreso;
+    private final List&lt;Character&gt; letrasIntentadas;</pre></td></tr>
+<tr class='collapsed'><td class='expArrowHdr'><a class='topExpArrow' href='#' onclick='expArrowClicked(this, false); return false'>&nbsp;</a><a class='botExpArrow' href='#' onclick='expArrowClicked(this, true); return false'>&nbsp;</a></td><td><pre class='collapsedPlaceholder'>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre><pre class='collapsibleText'>    private final List&lt;Character&gt; letrasFalladas;
+    private int errores;
+
+    public PartidaAhorcado(String palabraSecreta) {
+        if (!BancoPalabras.esPalabraValida(palabraSecreta)) {
+            throw new IllegalArgumentException(&quot;La palabra secreta debe contener solo letras.&quot;);
+        }
+        this.palabraSecreta = BancoPalabras.normalizarPalabra(palabraSecreta);
+        this.progreso = new char[this.palabraSecreta.length()];
+        this.letrasIntentadas = new ArrayList&lt;&gt;();
+        this.letrasFalladas = new ArrayList&lt;&gt;();
+        this.errores = 0;
+        inicializarGuiones();
+    }
+
+    private void inicializarGuiones() {
+        for (int i = 0; i &lt; progreso.length; i++) {
+            progreso[i] = '_';
+        }</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>    }
+
+    public boolean intentarLetra(char letra) {</pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>        return evaluarLetra(letra) == ResultadoIntento.ACIERTO;
+    }
+
+    public ResultadoIntento evaluarLetra(char letra) {</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>        if (estaFinalizada()) {
+            throw new IllegalStateException(&quot;La partida ya ha finalizado.&quot;);
+        }
+        if (!esLetraValida(letra)) {
+            throw new IllegalArgumentException(&quot;Debe introducir una letra alfabética válida.&quot;);
+        }
+        char normalizada = normalizarLetra(letra);</pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>        if (yaFueIntentada(normalizada)) {
+            return ResultadoIntento.REPETIDA;
+        }</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>        letrasIntentadas.add(normalizada);
+        int coincidencias = revelarPosiciones(normalizada);
+        if (coincidencias == 0) {
+            errores++;
+            letrasFalladas.add(normalizada);</pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>            return ResultadoIntento.FALLO;
+        }
+        return ResultadoIntento.ACIERTO;
+    }
+
+    public boolean yaFueIntentada(char letra) {
+        if (!esLetraValida(letra)) {</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>            return false;
+        }</pre></td></tr>
+<tr><td class='locDelHdr'>&nbsp;</td><td class='locDelBody'><pre>        return true;</pre></td></tr>
+<tr><td class='locAddHdr'>&nbsp;</td><td class='locAddBody'><pre>        return letrasIntentadas.contains(normalizarLetra(letra));</pre></td></tr>
+<tr><td class='locBaseHdr'>&nbsp;</td><td><pre>    }
+
+    public static boolean esLetraValida(char letra) {</pre></td></tr>
+<tr class='collapsed'><td class='expArrowHdr'><a class='topExpArrow' href='#' onclick='expArrowClicked(this, false); return false'>&nbsp;</a><a class='botExpArrow' href='#' onclick='expArrowClicked(this, true); return false'>&nbsp;</a></td><td><pre class='collapsedPlaceholder'>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre><pre class='collapsibleText'>        return Character.isLetter(letra);
+    }
+
+    public static char normalizarLetra(char letra) {
+        char mayuscula = Character.toUpperCase(letra);
+        switch (mayuscula) {
+            case 'Á': return 'A';
+            case 'É': return 'E';
+            case 'Í': return 'I';
+            case 'Ó': return 'O';
+            case 'Ú':
+            case 'Ü': return 'U';
+            default: return mayuscula;
+        }
+    }
+
+    private int revelarPosiciones(char letra) {
+        int coincidencias = 0;
+        for (int i = 0; i &lt; palabraSecreta.length(); i++) {
+            if (palabraSecreta.charAt(i) == letra) {
+                progreso[i] = letra;
+                coincidencias++;
+            }
+        }
+        return coincidencias;
+    }
+
+    public int contarLetrasDescubiertas() {
+        int total = 0;
+        for (char c : progreso) {
+            if (c != '_') {
+                total++;
+            }
+        }
+        return total;
+    }
+
+    public boolean estaAdivinada() {
+        return contarLetrasDescubiertas() == palabraSecreta.length();
+    }
+
+    public boolean estaDerrotada() {
+        return errores &gt;= MAX_ERRORES &amp;&amp; !estaAdivinada();
+    }
+
+    public boolean estaFinalizada() {
+        return estaAdivinada() || estaDerrotada();
+    }
+
+    public EstadoPartida getEstado() {
+        if (estaAdivinada()) {
+            return EstadoPartida.VICTORIA;
+        }
+        if (estaDerrotada()) {
+            return EstadoPartida.DERROTA;
+        }
+        return EstadoPartida.EN_CURSO;
+    }
+
+    public String obtenerPalabraOculta() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i &lt; progreso.length; i++) {
+            if (i &gt; 0) {
+                sb.append(' ');
+            }
+            sb.append(progreso[i]);
+        }
+        return sb.toString();
+    }
+
+    public String obtenerResumenFinal() {
+        String resultado = estaAdivinada() ? &quot;VICTORIA&quot; : &quot;DERROTA&quot;;
+        return &quot;Resultado: &quot; + resultado
+                + &quot; | Palabra: &quot; + palabraSecreta
+                + &quot; | Intentos totales: &quot; + getTotalIntentos()
+                + &quot; | Errores: &quot; + errores + &quot;/&quot; + MAX_ERRORES;
+    }
+
+    public int getTotalIntentos() {
+        return letrasIntentadas.size();
+    }
+
+    public int getErrores() {
+        return errores;
+    }
+
+    public int getIntentosRestantes() {
+        return Math.max(0, MAX_ERRORES - errores);
+    }
+
+    public List&lt;Character&gt; getLetrasFalladas() {
+        return Collections.unmodifiableList(letrasFalladas);
+    }
+
+    public List&lt;Character&gt; getLetrasIntentadas() {
+        return Collections.unmodifiableList(letrasIntentadas);
+    }
+
+    public int getLongitudPalabra() {
+        return palabraSecreta.length();
+    }
+
+    public String getPalabraSecreta() {
+        return palabraSecreta;
+    }
+}</pre></td></tr>
+</table></div>
+</body></html>
