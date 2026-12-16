@@ -8,14 +8,19 @@ Práctica individual de medición del software con **PSM**, **PSM-CID**, **Proce
 
 ---
 
-## Versión actual: `v1.0` (Incremento 1 — Entrega E2)
+## Evolución de versiones
 
-Implementa una partida del **juego del ahorcado contra el sistema** ejecutable en consola:
+### Versión `v1.1` (Incremento 2 — Entrega E3)
+Partiendo de `v1.0`, incorpora el **modo de competición entre dos jugadores al mejor de cinco partidas** y aplica las acciones de mejora definidas tras E2 (`docs/E3/Checklist_Calidad_v1.1.md`):
 
-1. **Selección aleatoria y representación oculta (`#2`):** elige una palabra de un catálogo predefinido de 25 términos técnicos y la muestra mediante guiones (`_ _ _ _`).
-2. **Introducción de letras y aciertos (`#3`):** permite introducir letras por consola con validación y normalización (mayúsculas/minúsculas y vocales acentuadas), revelando la letra acertada en todas sus posiciones.
-3. **Registro de errores y dibujo progresivo (`#4`):** contabiliza los fallos hasta un máximo de **6 intentos fallidos**, muestra las letras falladas y dibuja progresivamente el ahorcado en consola.
-4. **Fin de partida (`#5`):** detecta automáticamente la **victoria** al descubrir toda la palabra o la **derrota** al agotar los 6 fallos, muestra el resumen de la partida y permite iniciar nuevas partidas.
+1. **Alternancia de roles y palabra oculta (`#6`, PR `#17`):** alterna en cada ronda quién propone la palabra secreta y quién la adivina, ocultando la entrada al adversario (`Console.readPassword()` con respaldo de limpieza en consola) y normalizando tildes.
+2. **Competición al mejor de 5 y marcador acumulado (`#7`, PR `#18`):** `CompetenciaDosJugadores` mantiene las reglas de aciertos y fallos, acumula el marcador tras cada ronda y proclama ganador al primero en alcanzar **3 victorias** (máximo 5 rondas).
+3. **Control de letras repetidas (`#8`, PR `#19`):** introducir una letra ya intentada (acertada o fallada, sin distinguir mayúsculas ni tildes) muestra un aviso informativo y **no consume un nuevo intento**.
+4. **Verificación de regresión (`#9`, PR `#20`):** batería ampliada a **20 pruebas automatizadas** (`10/10` de regresión sobre `v1.0` + `10/10` funcionales sobre `v1.1`, 0 fallos).
+5. **Mediciones de ambas iteraciones (`#10`):** respaldo actualizado de Process Dashboard (`Incremento1_v1.0` + `Incremento2_v1.1`), exportaciones PSP0.1/LOC y archivo JSON estructurado oficial (`PSM-CMEPPS-2026-E3`).
+
+### Versión `v1.0` (Incremento 1 — Entrega E2)
+Modo individual del **juego del ahorcado contra el sistema** (Issues `#2`–`#5`, PRs `#13`–`#16`): selección aleatoria de un catálogo de 25 palabras, representación por guiones, validación/revelado de letras en todas sus posiciones, registro de hasta 6 errores con dibujo progresivo ASCII y cierre por victoria/derrota.
 
 ---
 
@@ -23,18 +28,20 @@ Implementa una partida del **juego del ahorcado contra el sistema** ejecutable e
 
 ```text
 Practica_PSM/
-├── Plan_Medicion_PSM.pdf              # Entregable E1: Plan de Medición PSM
+├── Plan_Medicion_PSM.pdf                      # Entregable E1: Plan de Medición PSM
 ├── src/
 │   └── ahorcado/
-│       ├── AhorcadoApp.java           # Interfaz de consola y flujo de sesión
-│       ├── BancoPalabras.java         # Catálogo predefinido y selección aleatoria
-│       ├── DibujoAhorcado.java        # Arte ASCII progresivo (0..6 fallos) y formato
-│       └── PartidaAhorcado.java       # Lógica y estado de una partida
+│       ├── AhorcadoApp.java                   # Interfaz de consola (modo 1P y modo 2P)
+│       ├── BancoPalabras.java                 # Catálogo predefinido, selección y normalización
+│       ├── CompetenciaDosJugadores.java       # Competición 2P al mejor de 5 y alternancia de roles
+│       ├── DibujoAhorcado.java                # Arte ASCII progresivo (0..6 fallos) y formato
+│       └── PartidaAhorcado.java               # Lógica de partida, aciertos, fallos y letras repetidas
 ├── test/
 │   └── ahorcado/
-│       └── PruebasAhorcado.java       # Batería de 10 pruebas funcionales de v1.0
+│       └── PruebasAhorcado.java               # 20 pruebas automatizadas (10 regresión v1.0 + 10 v1.1)
 └── docs/
-    └── E2/                            # Entregables E2 (respaldo PSP .zip, resumen HTML/Excel e informe intermedio)
+    ├── E2/                                    # Evidencias E2 (v1.0): respaldo PSP, HTML/LOC e informe intermedio
+    └── E3/                                    # Evidencias E3 (v1.1): checklist M1, respaldo PSP, HTML/LOC y JSON oficial
 ```
 
 ---
@@ -50,13 +57,13 @@ mkdir -p bin
 javac -d bin src/ahorcado/*.java
 ```
 
-### Ejecutar el juego (`v1.0`)
+### Ejecutar el juego (`v1.1` — selector de modo individual o 2 jugadores)
 
 ```bash
 java -cp bin ahorcado.AhorcadoApp
 ```
 
-### Compilar y ejecutar la batería de pruebas funcionales (`v1.0`)
+### Compilar y ejecutar las 20 pruebas (regresión `v1.0` + funcionales `v1.1`)
 
 ```bash
 javac -d bin src/ahorcado/*.java test/ahorcado/PruebasAhorcado.java
