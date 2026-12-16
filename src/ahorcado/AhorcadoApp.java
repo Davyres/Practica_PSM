@@ -1,9 +1,12 @@
 package ahorcado;
 
+import java.io.Console;
 import java.util.Scanner;
 
 /**
- * Punto de entrada por consola para el juego del ahorcado (v1.0 - jugador contra sistema).
+ * Punto de entrada por consola para el juego del ahorcado (v1.1).
+ * Soporta modo individual (jugador contra sistema) y modo competición
+ * entre dos jugadores alternando roles.
  */
 public class AhorcadoApp {
 
@@ -23,12 +26,105 @@ public class AhorcadoApp {
 
     public void iniciar() {
         mostrarCabecera();
+        int modo = seleccionarModo();
+        if (modo == 2) {
+            iniciarModoDosJugadores();
+        } else if (modo == 1) {
+            iniciarModoIndividual();
+        }
+    }
+
+    private int seleccionarModo() {
+        while (true) {
+            System.out.println("Selecciona modo de juego:");
+            System.out.println("  1. Modo individual (jugador contra sistema)");
+            System.out.println("  2. Competición entre dos jugadores");
+            System.out.print("Opción (1/2): ");
+            if (!entrada.hasNextLine()) {
+                return 0;
+            }
+            String opcion = entrada.nextLine().trim();
+            if (opcion.equals("1") || opcion.equals("2")) {
+                return Integer.parseInt(opcion);
+            }
+            System.out.println("Opción no válida. Introduce 1 o 2.");
+        }
+    }
+
+    private void iniciarModoIndividual() {
+        System.out.println("Diccionario cargado: " + bancoPalabras.obtenerTotalPalabras() + " palabras.");
         boolean continuar = true;
         while (continuar) {
             jugarPartidaIndividual();
             continuar = preguntarNuevaPartida();
         }
         mostrarResumenSesion();
+    }
+
+    private void iniciarModoDosJugadores() {
+        String j1 = leerNombreJugador("Jugador 1");
+        String j2 = leerNombreJugador("Jugador 2");
+        CompetenciaDosJugadores competencia = new CompetenciaDosJugadores(j1, j2);
+        boolean continuar = true;
+        while (continuar) {
+            String proponente = competencia.obtenerProponente();
+            String adivinador = competencia.obtenerAdivinador();
+            System.out.println("\n=== RONDA " + competencia.getRondaActual()
+                    + " | Propone: " + proponente + " | Adivina: " + adivinador + " ===");
+            String palabraSecreta = leerPalabraSecretaOculta(proponente);
+            if (palabraSecreta == null) {
+                return;
+            }
+            PartidaAhorcado partida = new PartidaAhorcado(palabraSecreta);
+            ejecutarTurnos(partida);
+            if (!partida.estaFinalizada()) {
+                return;
+            }
+            mostrarResultadoFinal(partida);
+            competencia.avanzarRonda();
+            continuar = preguntarNuevaPartida();
+        }
+    }
+
+    private String leerNombreJugador(String defecto) {
+        System.out.print("Nombre de " + defecto + " (Enter para '" + defecto + "'): ");
+        if (!entrada.hasNextLine()) {
+            return defecto;
+        }
+        String nombre = entrada.nextLine().trim();
+        return nombre.isEmpty() ? defecto : nombre;
+    }
+
+    private String leerPalabraSecretaOculta(String proponente) {
+        Console consola = System.console();
+        while (true) {
+            String palabra;
+            if (consola != null) {
+                char[] chars = consola.readPassword(
+                        proponente + ", introduce la palabra secreta (oculta): ");
+                if (chars == null) {
+                    return null;
+                }
+                palabra = new String(chars);
+            } else {
+                System.out.print(proponente + ", introduce la palabra secreta (sin que mire el rival): ");
+                if (!entrada.hasNextLine()) {
+                    return null;
+                }
+                palabra = entrada.nextLine();
+                limpiarPantallaConsola();
+            }
+            if (BancoPalabras.esPalabraValida(palabra)) {
+                return BancoPalabras.normalizarPalabra(palabra);
+            }
+            System.out.println("Palabra no válida. Debe contener solo letras alfabéticas.");
+        }
+    }
+
+    private void limpiarPantallaConsola() {
+        for (int i = 0; i < 30; i++) {
+            System.out.println();
+        }
     }
 
     private void jugarPartidaIndividual() {
@@ -134,10 +230,9 @@ public class AhorcadoApp {
 
     private void mostrarCabecera() {
         System.out.println("==========================================");
-        System.out.println("       JUEGO DEL AHORCADO - v1.0          ");
-        System.out.println("   Modo individual (jugador vs sistema)   ");
+        System.out.println("       JUEGO DEL AHORCADO - v1.1          ");
+        System.out.println("  Individual (vs sistema) y 2 Jugadores   ");
         System.out.println("==========================================");
-        System.out.println("Diccionario cargado: " + bancoPalabras.obtenerTotalPalabras() + " palabras.");
     }
 
     public static void main(String[] args) {
