@@ -164,8 +164,8 @@ public class AhorcadoApp {
             if (letra == null) {
                 return;
             }
-            boolean acierto = partida.intentarLetra(letra);
-            mostrarMensajeTurno(letra, acierto);
+            PartidaAhorcado.ResultadoIntento resultado = partida.evaluarLetra(letra);
+            mostrarMensajeTurno(letra, resultado);
         }
         mostrarEstadoTablero(partida);
     }
@@ -195,11 +195,18 @@ public class AhorcadoApp {
         }
     }
 
-    private void mostrarMensajeTurno(char letra, boolean acierto) {
-        if (acierto) {
-            System.out.println("Acierto: la letra '" + letra + "' aparece en la palabra.");
-        } else {
-            System.out.println("Fallo: la letra '" + letra + "' no está en la palabra.");
+    private void mostrarMensajeTurno(char letra, PartidaAhorcado.ResultadoIntento resultado) {
+        switch (resultado) {
+            case ACIERTO:
+                System.out.println("Acierto: la letra '" + letra + "' aparece en la palabra.");
+                break;
+            case FALLO:
+                System.out.println("Fallo: la letra '" + letra + "' no está en la palabra.");
+                break;
+            case REPETIDA:
+                System.out.println("Aviso: la letra '" + letra
+                        + "' ya fue introducida anteriormente. No consume intento.");
+                break;
         }
     }
 
