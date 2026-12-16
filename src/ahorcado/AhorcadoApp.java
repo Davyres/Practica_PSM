@@ -62,28 +62,48 @@ public class AhorcadoApp {
     }
 
     private void iniciarModoDosJugadores() {
+        System.out.println("\n--- Competición entre dos jugadores (al mejor de "
+                + CompetenciaDosJugadores.MAX_PARTIDAS + " partidas) ---");
         String j1 = leerNombreJugador("Jugador 1");
         String j2 = leerNombreJugador("Jugador 2");
         CompetenciaDosJugadores competencia = new CompetenciaDosJugadores(j1, j2);
-        boolean continuar = true;
-        while (continuar) {
-            String proponente = competencia.obtenerProponente();
-            String adivinador = competencia.obtenerAdivinador();
-            System.out.println("\n=== RONDA " + competencia.getRondaActual()
-                    + " | Propone: " + proponente + " | Adivina: " + adivinador + " ===");
-            String palabraSecreta = leerPalabraSecretaOculta(proponente);
-            if (palabraSecreta == null) {
+        while (!competencia.haTerminado()) {
+            if (!jugarRondaCompetencia(competencia)) {
                 return;
             }
-            PartidaAhorcado partida = new PartidaAhorcado(palabraSecreta);
-            ejecutarTurnos(partida);
-            if (!partida.estaFinalizada()) {
-                return;
-            }
-            mostrarResultadoFinal(partida);
-            competencia.avanzarRonda();
-            continuar = preguntarNuevaPartida();
         }
+        mostrarResultadoCompetencia(competencia);
+    }
+
+    private boolean jugarRondaCompetencia(CompetenciaDosJugadores competencia) {
+        String proponente = competencia.obtenerProponente();
+        String adivinador = competencia.obtenerAdivinador();
+        System.out.println("\n=== RONDA " + competencia.getRondaActual() + "/"
+                + CompetenciaDosJugadores.MAX_PARTIDAS
+                + " | Marcador: " + competencia.obtenerMarcador() + " ===");
+        System.out.println("Propone palabra: " + proponente + " | Adivina: " + adivinador);
+        String palabraSecreta = leerPalabraSecretaOculta(proponente);
+        if (palabraSecreta == null) {
+            return false;
+        }
+        PartidaAhorcado partida = new PartidaAhorcado(palabraSecreta);
+        ejecutarTurnos(partida);
+        if (!partida.estaFinalizada()) {
+            return false;
+        }
+        mostrarResultadoFinal(partida);
+        String ganadorRonda = competencia.registrarResultadoRonda(partida.estaAdivinada());
+        System.out.println("Punto de la ronda para: " + ganadorRonda
+                + " | Marcador actual: " + competencia.obtenerMarcador());
+        return true;
+    }
+
+    private void mostrarResultadoCompetencia(CompetenciaDosJugadores competencia) {
+        System.out.println("\n==========================================");
+        System.out.println("     FIN DE LA COMPETICIÓN (MEJOR DE 5)   ");
+        System.out.println("  ¡GANADOR: " + competencia.obtenerGanador() + "!");
+        System.out.println("  " + competencia.obtenerResumenCompetencia());
+        System.out.println("==========================================");
     }
 
     private String leerNombreJugador(String defecto) {
