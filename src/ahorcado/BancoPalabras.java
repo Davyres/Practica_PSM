@@ -71,7 +71,12 @@ public class BancoPalabras {
         if (palabra == null) {
             return "";
         }
-        return palabra.trim().toUpperCase();
+        String limpia = palabra.trim().toUpperCase();
+        StringBuilder sb = new StringBuilder(limpia.length());
+        for (int i = 0; i < limpia.length(); i++) {
+            sb.append(PartidaAhorcado.normalizarLetra(limpia.charAt(i)));
+        }
+        return sb.toString();
     }
 
     public static boolean esPalabraValida(String palabra) {
